@@ -1,6 +1,6 @@
 ---
 name: tallybuy-shopping
-description: Find where a product is cheapest in Germany or Austria, with delivered totals, using the Tallybuy MCP tools. Use when the person asks for the best price, a price comparison, price history or the cheapest shop for something they want to buy in Germany or Austria.
+description: Find where a product is cheapest, with delivered totals, in the markets Tallybuy covers (list_markets names them), using the Tallybuy MCP tools. Use when the person asks for the best price, a price comparison, price history or the cheapest shop for something they want to buy.
 license: MIT
 ---
 
@@ -10,15 +10,15 @@ Tallybuy compares prices and delivery; it does not sell anything. Use its tools 
 
 ## Before you search
 
-Settle three things, asking only for what you cannot assume: market (Germany, `DE`, or Austria, `AT`; assume the country the person lives in, and Germany if you cannot tell), currency (assume `EUR`) and destination country (ask, or assume the market's country). Pass all three to `list_offers` and `compare_items`; get the market id from `list_markets`.
+Settle three things, asking only for what you cannot assume: market (one that `list_markets` returns; assume the country the person lives in, and ask if you cannot tell), currency (the market's currency from `list_markets`) and destination country (ask, or assume the market's country). Pass all three to `list_offers` and `compare_items`; get the market id from `list_markets`.
 
 ## Procedure
 
 1. `search_products` with the market id, locale, currency and destination country from `list_markets` and a few plain words: brand, product type or model code (every word must match name, brand or category; `kopfhoerer` and `kopfhörer` both work; a word of four or more letters matches as a prefix, so `OLED55` finds `OLED55C54LA`). A model number works best. Names write sizes as `55"`, `55 Zoll` or `139,7 cm`; a unit after a number is ignored. If nothing comes back, search again with fewer or broader words before you say nothing was found: drop sizes and adjectives, or try brand plus product type. Pass a small `limit` (10). Each result carries `product_id`, `variant_id` and `product_url`.
 2. Results are candidates: words can match accessories (a TV cart for "TV"). Check each name before you shortlist it.
 3. `get_product` only when you need a product's other variants or content; the search result already names a variant id.
-4. `list_offers` for each shortlisted variant: a search result shows only its lowest prices, not every seller. Use `compare_items` to look at up to a handful of variants side by side. Pass small limits (offers 20, history 90) and follow `next_cursor` only when you need more.
-5. `get_price_history` only if asked whether now is a good time. `list_price_drops` only if asked what is priced lower than usual: it compares each listing with its own 30-day low, so call it an observed lower price, never a sale or discount, and use `list_offers` for the links.
+4. `list_offers` for each shortlisted variant: a search result shows only its lowest prices, not every seller. Offers come lowest item price first; pass `sort: "delivered_total_asc"` when the person asks what it costs delivered. Use `compare_items` to look at up to a handful of variants side by side. Pass small limits (offers 20, history 90) and follow `next_cursor` only when you need more.
+5. `get_price_history` only if asked whether now is a good time. `list_price_drops` only if asked what is priced lower than usual: it lists a listing at least 10% below its own low of the 30 days before the drop (held up to 7 days while the price stays at least 10% below it; largest drop first, at most four per shop and brand in a row), so call it an observed lower price, never a sale or discount, and use `list_offers` for the links.
 6. Answer with the product, and for each price the seller, `observed_at` and the links: `product_url` (the Tallybuy page comparing every offer) and the offer's `purchase_url`.
 
 ## Rules

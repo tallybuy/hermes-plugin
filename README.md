@@ -1,6 +1,6 @@
 # Tallybuy for Hermes Agent
 
-Compare delivered prices for products in Germany and Austria from inside [Hermes Agent](https://hermes-agent.nousresearch.com). The plugin connects Hermes to Tallybuy's public MCP server at `https://tallybuy.com/mcp` and adds one skill, `tallybuy-shopping`, that tells the agent how to use it.
+Compare delivered prices for products, in the markets Tallybuy covers, from inside [Hermes Agent](https://hermes-agent.nousresearch.com). The plugin connects Hermes to Tallybuy's public MCP server at `https://tallybuy.com/mcp` and adds one skill, `tallybuy-shopping`, that tells the agent how to use it.
 
 No account, no key and no local code: the package is configuration only (`plugin.json`, `mcp.json`, `skills/`).
 
@@ -21,7 +21,7 @@ Seven read-only tools:
 
 | Tool                | What it returns                                                                    |
 | ------------------- | ---------------------------------------------------------------------------------- |
-| `list_markets`      | The markets Tallybuy covers (Germany, Austria) with their currency and language.   |
+| `list_markets`      | The markets Tallybuy covers, with their currency and language.                     |
 | `search_products`   | Products matching the words you give, in one market.                               |
 | `get_product`       | One product with its variants and content.                                         |
 | `list_offers`       | Shop offers for one variant: price, delivery cost, delivered total, seller, time.  |
@@ -31,10 +31,10 @@ Seven read-only tools:
 
 Example prompts:
 
-- "Where is the Sony WH-1000XM5 cheapest in Germany, delivered?"
-- "Compare these two monitors for delivery to Austria."
+- "Where is the Sony WH-1000XM5 cheapest, delivered?"
+- "Compare these two monitors for delivery to me."
 - "Is now a good time to buy this TV, going by its price history?"
-- "Which headphones are priced lower than usual in Germany right now?"
+- "Which headphones are priced lower than usual right now?"
 
 ## How it answers
 
